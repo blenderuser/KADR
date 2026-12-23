@@ -1,0 +1,19 @@
+<div class="sessions">
+  {% for s in entries %}
+    <div class="session">
+      <div class="time">
+        <strong>{{ s.start|date('H:i') }}</strong> <small>– {{ s.end|date('H:i') }}</small>
+        <div>{{ s.start|date('j E, D') }}</div>
+      </div>
+      <a class="name" href="/movies/{{ s.movie_id }}/">
+      <img src="{{ s.movie.cover }}" alt=""><b>{{ s.movie.title }}</b></a>
+      <div>{{ s.hall.name }} <span class="badge">{{ s.fmt }}</span></div>
+      <div>
+        <b>{{ s.price }} грн</b>
+        <br>
+        <small>Вільно {{ s.free }}</small>
+      </div>
+      {% if s.free %}<a class="btn small"
+                        href="/seats/{{ s.id }}/">Вибрати місця</a>{% else %}<small>Усі квитки продано</small>{% endif %}
+    </div>{% else %}<p class="empty">Сеансів немає. <a class="link"
+                                                        href="/schedule/">Переглянути розклад</a></p>{% endfor %}</div>

@@ -1,0 +1,31 @@
+{% extends "base.njk" %}{% block title %}{{ m.title }}{% endblock %}{% block body %}
+<div class="detail">
+  <img class="scene" src="{{ m.banner }}" alt="">
+  <div class="wrap detail-inner">
+    <img class="film-cover" src="{{ m.cover }}" alt="{{ m.title }}">
+    <div>
+      <div class="kicker">{{ m.statusText }} · {{ m.premiere|date('d.m.Y') }}</div>
+      <h1>{{ m.title }}</h1>
+      <p class="sub">{{ m.original }} · {{ m.year }} · {{ m.country }}</p>
+      <div class="meta"><span class="score"><b>IMDb</b>{{ m.rating }}</span><span>{{ m.tags }}</span><span>{{ m.runtime }}</span><span class="badge">{{ m.age }}+</span></div>
+      <p>{{ m.description }}</p>
+      <p class="sub">
+        Режисура — {{ m.director }}
+        <br>
+        У ролях — {{ m.cast }}
+        <br>
+        Озвучення — {{ m.audio }}
+      </p>
+      <div class="actions">{% if entries.length %}<a class="btn" href="#shows"><svg><use href="#ticket" /></svg>Купити квитки</a>{% endif %}{% if m.trailer %}<a class="btn glass"
+                                                                                                                                                          target="_blank"
+                                                                                                                                                          rel="noopener"
+                                                                                                                                                          href="{{ m.trailer }}"><svg><use href="#play" /></svg>Трейлер</a>{% endif %}{% include "favorite.njk" %}</div>
+    </div>
+  </div>
+</div>
+<div class="wrap page">
+  <h2 id="shows">Сеанси</h2>{% include "sessions.njk" %}
+  <h2 class="top">Відгуки {% if average %}· {{ average|floatformat(1) }}/10{% endif %}</h2>
+  <div class="row g-4"><div class="col-md-5">{% if user.id and user.role != "control" %}<form class="panel stack" action="/movies/{{ m.id }}/review/" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}">{% include "fields.njk" %}<button class="btn">Зберегти відгук</button></form>{% else %}<a class="link" href="/login/?next={{ request.path }}">Увійти, щоб оцінити</a>{% endif %}</div>
+    <div class="col-md-7">{% for r in m.reviews %}<div class="panel"><b>{{ r.user.first_name }} · <span class="star">★ {{ r.score }}</span></b><p>{{ r.text }}</p><small>{{ r.created|date('d.m.Y') }}</small></div>{% else %}<p class="sub">Тут ще немає відгуків.</p>{% endfor %}</div></div>
+  {% if related.length %}<h2 class="top">Схожі фільми</h2><div class="cards">{% for m in related %}{% include "card.njk" %}{% endfor %}</div>{% endif %}</div>{% endblock %}

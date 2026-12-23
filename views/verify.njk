@@ -1,0 +1,3 @@
+{% extends "base.njk" %}{% block content %}<div class="narrow panel"><h2>Перевірте пошту</h2>
+{% if url %}<p>Посилання для підтвердження адреси надіслано на {{ email }}.</p>{% if localmail %}<a class="btn" href="{{ url }}">Підтвердити у деморежимі</a>{% endif %}{% else %}<p>Якщо адресу зареєстровано, ви отримаєте лист для зміни пароля.</p>{% endif %}
+{% if localmail %}<p class="sub">Локальна пошта записується у файли папки data/outbox. Відкрити останній лист можна командою npm run mail.</p>{% endif %}</div>{% endblock %}

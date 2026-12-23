@@ -1,0 +1,13 @@
+{% extends "base.njk" %}{% block title %}Каса{% endblock %}{% block content %}
+<div class="split">
+  <h1>Каса</h1>
+  <a class="btn" href="/schedule/">Новий продаж</a>
+</div>
+<form class="filters panel">
+  <label>
+    Квиток, бронювання або пошта<input name="q" value="{{ q }}"></label><label>Дата замовлення<input name="date" type="date" value="{{ day|date('Y-m-d') }}"></label><button class="btn">Знайти</button><a class="btn neutral" href="/desk/">Скинути</a>
+</form>
+{% include "orders.njk" %}
+<div class="actions">{% if has_previous %}<a class="btn small neutral"
+                                                    href="?page={{ previous_page_number }}&amp;q={{ q|urlencode }}&amp;date={{ day|date('Y-m-d') }}">Назад</a>{% endif %}{{ number }} / {{ pages }}{% if has_next %}<a class="btn small neutral"
+                                                                                                                                                                                                                                                                href="?page={{ next_page_number }}&amp;q={{ q|urlencode }}&amp;date={{ day|date('Y-m-d') }}">Далі</a>{% endif %}</div>{% endblock %}

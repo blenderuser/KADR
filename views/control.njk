@@ -1,0 +1,19 @@
+{% extends "base.njk" %}{% block head %}<script defer src="/static/vendor/jsqr.js"></script>{% endblock %}{% block title %}Контроль{% endblock %}{% block content %}
+<div class="narrow">
+  <h1>Контроль входу</h1>
+  {% if success %}<div class="alert success">Прохід підтверджено</div>{% endif %}
+  {% if problem %}<p class="alert error">{{ problem }}</p>{% endif %}
+  {% if t %}<div class="panel"><h2>{{ t.line.show.movie.title }}</h2><p>{{ t.line.show.start|date('d.m.Y H:i') }} · {{ t.line.show.hall.name }} · {{ t.line.seat.label }}</p><p>{{ t.code }} · {{ t.status }}</p>
+    {% if not problem and not success %}<form method="post"><input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="code" value="{{ t.code }}"><button class="btn" name="action" value="use">Підтвердити прохід</button></form>{% endif %}</div>{% endif %}
+<form class="panel stack" method="post" id="scanform"><input type="hidden" name="_csrf" value="{{ csrf }}"><label>Номер квитка<input name="code" maxlength="12" required autocomplete="off" autofocus></label><button class="btn">Перевірити</button>
+  <button class="btn neutral"
+          type="button"
+          id="scan">Сканувати камерою</button><video playsinline
+                                                     muted
+                                                     id="camera"
+                                                     hidden>
+  </video>
+  <label>
+    Або виберіть фото QR-коду<input type="file" id="qrfile" accept="image/*">
+  </label>
+  <small id="hint">Камера потребує HTTPS або localhost. Вхід відкривається за 30 хв до початку.</small></form></div>{% endblock %}

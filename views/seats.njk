@@ -1,0 +1,32 @@
+{% extends "base.njk" %}{% block title %}Вибір місць{% endblock %}{% block content %}
+<a class="sub" href="/schedule/?date={{ s.start|date('Y-m-d') }}">← Розклад</a>
+<h1>{{ s.movie.title }}</h1>
+<div class="meta"><b>{{ s.start|date('j E, H:i') }} – {{ s.end|date('H:i') }}</b><span>{{ s.hall.name }}</span><span>{{ s.fmt }}</span></div>
+<form id="places" method="post" class="booking">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <div class="panel map">
+    <div class="legend">{% for k in '1234567' %}<span><i class="{{ ['std', 'access', 'vip', 'paid', 'hold', 'picked', 'blocked'][loop.index0] }}"></i>{% if loop.index == 1 %}Стандарт · {{ prices.std }} ₴{% elif loop.index == 2 %}♿ · {{ prices.access }} ₴{% elif loop.index == 3 %}VIP · {{ prices.vip }} ₴{% elif loop.index == 4 %}Продано{% elif loop.index == 5 %}Заброньовано{% elif loop.index == 6 %}Вибрано{% else %}Недоступно{% endif %}</span>{% endfor %}</div>
+    <div class="scroll">
+      <div class="floor">
+        <div class="screen">Екран</div>
+        {% for row in rows %}<div class="seat-row"><small>{{ row.grouper }}</small>
+        {% for x in row.list %}
+          <label class="chair {% if x.num == aisle %}aisle{% endif %}"
+                 title="{{ x.label }} · {{ x.kindText }} · {{ x.price }} грн">
+          <input type="checkbox"
+                 name="seat"
+                 value="{{ x.id }}"
+                 data-price="{{ x.price }}"
+                 data-label="{{ x.label }}"
+                 aria-label="{{ x.label }} · {{ x.kindText }} · {{ x.price }} грн"
+                 {% if x.state == 'blocked' or x.state == 'hold' or x.state == 'paid' %}disabled{% endif %}><span class="{{ x.state }}">{{ x.num }}</span></label>{% endfor %}<small>{{ row.grouper }}</small></div>{% endfor %}</div></div></div>
+      <aside class="panel stack">
+        <h2>Ваші місця</h2>
+        <div id="selected">Виберіть місця на схемі</div>
+        <div class="split"><span>Квитки · <b id="count">0</b></span><b id="sum">0 грн</b></div>
+        <p class="sub">Бронь діє 10 хвилин або до початку сеансу. За раз можна вибрати до 12 місць.</p>
+        <button id="reserve" class="btn" disabled>Забронювати</button>
+        <small id="live" aria-live="polite"></small>
+      </aside>
+    </form>
+  {% endblock %}

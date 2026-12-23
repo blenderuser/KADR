@@ -1,0 +1,56 @@
+{% extends "base.njk" %}{% block title %}Оформлення{% endblock %}{% block content %}
+<div class="split">
+  <h1>Оформлення</h1>
+  <strong class="timer" id="timer" data-end="{{ o.expires|date('U') }}">10:00</strong>
+</div>
+<p class="sub">Бронювання № {{ o.code }} · {{ o.show.label }}</p>
+<form method="post" id="checkout" class="booking">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <div>
+    <div class="panel">
+      <h2>Квитки · {{ o.lines|length }}</h2>
+      {% for l in o.lines %}<div class="split bill"><span>{{ l.seat.label }} · {{ l.seat.kindText }}</span><b>{{ l.price }} грн</b></div>{% endfor %}</div>
+    <h2>Додати з кінобару</h2>
+    {% for p in products %}<div class="product panel"><img src="{{ p.cover }}" alt=""><div><b>{{ p.name }}</b><br><small>{{ p.price }} грн · Залишок {{ p.stock }}</small></div>
+      <div class="qty"><button type="button" data-qty="-1" aria-label="Зменшити">−</button><input name="qty_{{ p.id }}"
+                                                                                                  type="number"
+                                                                                                  min="0"
+                                                                                                  max="{% if p.stock > 20 %}20{% else %}{{ p.stock }}{% endif %}"
+                                                                                                  value="{{ p.qty }}"
+                                                                                                  aria-label="{{ p.name }}"><button type="button" data-qty="1" aria-label="Додати">+</button></div></div>{% endfor %}</div>
+<aside>
+  <div class="panel stack">
+    <h2>До сплати</h2>
+    <label>
+      Промокод<input type="text"
+                     name="promo"
+                     maxlength="25"
+                     placeholder="Ваш код"
+                     value="{{ promo }}">
+    </label>
+    <button type="button" id="apply" class="btn small neutral">Застосувати</button>
+    {% if o.user.balance > 0 %}<label class="inline"><input type="checkbox" name="points" {% if spend %}checked{% endif %}>Використати бонуси ({{ o.user.balance }} ₴, до 50% квитків)</label>{% endif %}
+    <div class="split"><span>Квитки</span><b><span data-total="seats">{{ quote.seats }}</span> грн</b></div>
+    <div class="split"><span>Кінобар</span><b><span data-total="bar">{{ quote.bar }}</span> грн</b></div>
+    <div class="split"><span>Знижка</span><b>−<span data-total="discount">{{ quote.discount }}</span> грн</b></div>
+    <small data-total="offer">{{ quote.offer }}</small>
+    <div class="split"><span>Бонуси</span><b>−<span data-total="spent">{{ quote.spent }}</span> грн</b></div>
+    <div class="split bill"><strong>Разом</strong><strong><span data-total="total">{{ quote.total }}</span> грн</strong></div>
+    <label>Оплата<select name="method">{% if user.till %}<option value="cash">Готівка в касі</option>{% endif %}<option value="card">Картка</option><option value="wallet">Електронний гаманець</option></select></label>
+    <small>Тестова оплата без списання коштів. Застосовується найбільша знижка на квитки.</small>
+    <div class="error" id="quoteError" role="alert">{{ error }}</div>
+    <input name="total" type="hidden" value="{{ quote.total }}"><input name="action" type="hidden" value="pay">
+    <button id="pay"
+            class="btn"
+            {% if error %}disabled{% endif %}>{% if user.till %}Підтвердити оплату{% else %}Оплатити{% endif %}</button>
+  </div>
+  <button class="plain link" form="cancel">Скасувати бронювання</button>
+</aside>
+</form>
+<form id="cancel"
+      action="/cancel/{{ o.code }}/"
+      method="post"
+      data-confirm="Скасувати бронювання?">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+</form>
+{% endblock %}

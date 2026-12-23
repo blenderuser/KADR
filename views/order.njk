@@ -1,0 +1,18 @@
+{% extends "base.njk" %}{% block title %}Замовлення{% endblock %}{% block content %}
+<a href="{% if user.till %}/desk/{% else %}/account/?tab=orders{% endif %}"
+   class="sub">← До замовлень</a>
+<h1>Замовлення № {{ o.code }}</h1>
+<div class="meta"><b>{{ o.statusText }}</b><span>{{ o.show.label }}</span><span>{{ o.total }} грн</span></div>
+{% if o.status == "hold" %}<p>Зарезервовано до {{ o.expires|date('H:i:s') }}</p><a class="btn"
+                                                                                  href="/checkout/{{ o.code }}/">Перейти до оплати</a>
+{% elif o.status == "paid" or o.status == "refund" %}
+<p class="sub">{{ o.payment.method }} · Знижка {{ o.discount }} грн · Бонусами {{ o.spent }} грн · Кінобар {{ o.bar }} грн</p>
+{% for i in o.items %}<p>{{ i.name }} · {{ i.qty }} × {{ i.price }} грн</p>{% endfor %}
+{% if o.status == "paid" %}{% if localmail %}<p class="sub">Деморежим. Лист із квитками збережено в папці data/outbox.</p>{% endif %}
+<button type="button" id="printTickets" class="btn small neutral">Друк квитків</button>{% endif %}
+{% include "tickets.njk" %}
+{% endif %}
+{% if o.status == "hold" or o.status == "paid" %}<form action="/cancel/{{ o.code }}/"
+                                                       method="post"
+                                                       data-confirm="Скасувати все замовлення та звільнити місця?"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="plain link">{% if o.status == "paid" %}Повернути замовлення{% else %}Скасувати бронювання{% endif %}</button></form><p class="sub">Повне повернення можливе раніше ніж за 30 хв до сеансу.</p>{% endif %}
+{% endblock %}

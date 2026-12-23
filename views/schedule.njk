@@ -1,0 +1,13 @@
+{% extends "base.njk" %}{% block title %}Розклад{% endblock %}{% block content %}
+<h1>Розклад сеансів</h1>
+<form class="filters panel">
+  <label>
+    Дата<input name="date" type="date" value="{{ day|date('Y-m-d') }}">
+  </label>
+  <label>Фільм<select name="movie"><option value="">Усі фільми</option>{% for m in films %}<option value="{{ m.id }}">{{ m.title }}</option>{% endfor %}</select></label>
+  <label>Зал<select name="hall"><option value="">Усі зали</option>{% for h in halls %}<option value="{{ h.id }}">{{ h.name }}</option>{% endfor %}</select></label>
+  <label>Формат<select name="fmt"><option value="">Усі формати</option>{% for f in formats %}<option>{{ f }}</option>{% endfor %}</select></label><button class="btn">Показати</button></form>
+<div class="dates">{% for d in dates %}<a class="{% if day == d %}chosen{% endif %}"
+                                          href="?date={{ d|date('Y-m-d') }}&amp;fmt={{ q.fmt|urlencode }}&amp;movie={{ q.movie|urlencode }}&amp;hall={{ q.hall|urlencode }}"><small>{% if loop.first %}Сьогодні{% elif loop.index == 2 %}Завтра{% else %}{{ d|date('l')|capitalize }}{% endif %}</small>{{ d|date('j E') }}</a>{% endfor %}</div>
+{% include "sessions.njk" %}
+{% endblock %}

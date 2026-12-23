@@ -1,0 +1,91 @@
+{% extends "base.njk" %}
+
+{% block body %}
+  {% if heroes.length %}
+    <section class="hero" aria-label="Добірка кінотеатру">
+      {% for m in heroes %}
+        <article class="slide {% if loop.first %}active{% endif %}"
+                 {% if not loop.first %}inert{% endif %}>
+          <img class="scene"
+               src="{% if m.artwork == 1 and not m.backdrop %}/static/img/hero.jpg{% else %}{{ m.banner }}{% endif %}"
+               alt=""
+               {% if loop.first %}fetchpriority="high"{% endif %}>
+          <div class="wrap inner">
+            <div class="intro">
+              <div class="kicker"><i></i>{{ ['У прокаті', 'Спецпропозиція', 'Кіно для родини'][loop.index0] }}</div>
+              <h1><a href="/movies/{{ m.id }}/">{{ m.title }}</a></h1>
+              <div class="meta">
+                <span class="score"><b>IMDb</b> {{ m.rating }}</span><span>{{ m.tags }}</span><span><svg>
+                  <use href="#clock" />
+                </svg>{{ m.runtime }}</span><span class="badge">{{ m.age }}+</span>
+              </div>
+              <p>{% if loop.index == 2 %}Отримайте знижку з промокодом на квитки. <a href="/info/offers/">Переглянути акції →</a>{% else %}{{ m.description|truncatechars(152) }}{% endif %}</p>
+              <div class="actions"><a href="/movies/{{ m.id }}/#shows" class="btn"><svg><use href="#ticket" /></svg>Купити квитки</a>{% if m.trailer %}<a class="btn glass"
+                                                                                                                                                          target="_blank"
+                                                                                                                                                          rel="noopener"
+                                                                                                                                                          href="{{ m.trailer }}"><svg><use href="#play" /></svg>Трейлер</a>{% endif %}</div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+      <div class="wrap slider-nav">
+        <div class="dots">
+          {% for m in heroes %}
+            <button title="{{ m.title }}"
+                    aria-label="Слайд {{ loop.index }}"
+                    class="{% if loop.first %}active{% endif %}"></button>
+          {% endfor %}
+        </div>
+        <div class="actions"><span class="counter"><b id="index">01</b> / 0{{ heroes|length }}</span><button class="icon prev" data-shift="-1" aria-label="Попередній"><svg><use href="#arrow" /></svg></button><button class="icon" data-shift="1" aria-label="Наступний"><svg><use href="#arrow" /></svg></button></div></div></section>{% endif %}
+    <div class="wrap page front">
+      <div class="split spacing">
+        <div class="tabs" id="tabs">
+          <button class="active" data-tab="now">Зараз у кіно</button><button data-tab="soon">Незабаром</button><button data-tab="popular">Популярні</button>
+        </div>
+        <a class="more" href="/movies/">Вся афіша
+          <svg>
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+      {% for section in '123' %}
+        <div class="rail"
+             data-section="{{ ['now', 'soon', 'popular'][loop.index0] }}"
+             {% if not loop.first %}hidden{% endif %}>
+          <div class="strip">
+            {% if loop.first %}
+              {% for m in current %}
+                {% include "card.njk" %}
+              {% endfor %}
+            {% elif loop.last %}
+              {% for m in popular %}
+                {% include "card.njk" %}
+              {% endfor %}
+            {% else %}
+              {% for m in soon %}
+                {% include "card.njk" %}
+              {% endfor %}
+            {% endif %}
+          </div>
+          <button class="icon prev rail-left" aria-label="Попередні фільми" hidden>
+            <svg>
+              <use href="#arrow" />
+            </svg>
+          </button><button class="icon rail-right" aria-label="Наступні фільми" hidden>
+            <svg>
+              <use href="#arrow" />
+            </svg>
+          </button>
+        </div>
+      {% endfor %}
+      <div class="split spacing top">
+        <h2>Найближчі сеанси</h2>
+        <a class="more" href="/schedule/">Розклад
+          <svg>
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+      {% include "sessions.njk" %}
+    </div>
+{% endblock %}

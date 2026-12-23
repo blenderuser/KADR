@@ -1,0 +1,11 @@
+{% extends 'base.njk' %}
+{% block content %}
+<a class="sub" href="/admin/{{ key }}/">← {{ title }}</a>
+<h1>{{ title }} · {% if id %}Змінити № {{ id }}{% else %}Додати{% endif %}</h1>
+{% if note %}<p>{{ note }}</p>{% endif %}
+<form class="panel editor" method="post" enctype="multipart/form-data">
+ <input type="hidden" name="_csrf" value="{{ csrf }}">
+ {% include "fields.njk" %}
+ <div class="actions"><button class="btn">Зберегти</button><a href="/admin/{{ key }}/">Назад</a></div>
+</form>
+{% endblock %}

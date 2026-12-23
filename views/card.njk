@@ -1,0 +1,8 @@
+<article class="card">
+  <div class="poster"><a href="/movies/{{ m.id }}/"><img src="{{ m.cover }}" alt="{{ m.title }}" loading="lazy"></a><span class="age">{{ m.age }}+</span><div class="save">{% include "favorite.njk" %}</div></div>
+  <h3><a href="/movies/{{ m.id }}/">{{ m.title }}</a></h3>
+  <div class="meta mini"><span class="star">★ {{ m.rating }}</span><span>{{ m.runtime }}</span><span>{{ m.formats }}</span></div>
+  <p class="sub">{{ m.tags }}</p>
+  {% if m.times.length %}<small>{{ m.times[0].start|date('j E') }}</small><div class="actions times">{% for t in m.times|firstThree %}{% if t.free %}<a href="/seats/{{ t.id }}/">{{ t.start|date('H:i') }}</a>{% else %}<s>{{ t.start|date('H:i') }}</s>{% endif %}{% endfor %}</div><a class="btn neutral wide" href="/movies/{{ m.id }}/#shows">Купити квитки</a>
+{% elif m.status == "soon" %}<p>З {{ m.premiere|date('j E') }}</p>{% else %}<small>Сеансів поки немає</small>{% endif %}
+</article>

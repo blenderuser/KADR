@@ -1,0 +1,18 @@
+{% for l in o.lines %}
+  {% if not active_only or not l.ticket.used %}
+    <div class="ticket">
+      <div>
+        <div class="kicker">КАДР · {{ l.ticket.status }}</div>
+        <h2>{{ o.show.movie.title }}</h2>
+        <b>{{ o.show.start|date('j E, H:i') }} · {{ o.show.hall.name }} · {{ o.show.fmt }}</b>
+        <p>{{ l.seat.label }} · {{ l.ticket.price }} грн</p>
+        <div class="actions">
+          <a class="btn small neutral" href="/ticket/{{ l.ticket.code }}.pdf">Завантажити PDF</a>
+          <form method="post"
+                action="/ticket/{{ l.ticket.code }}.mail"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="plain link">На пошту</button></form></div></div>
+        <div class="qr">
+          <img src="/ticket/{{ l.ticket.code }}.png" alt="QR-код квитка"><b>{{ l.ticket.code }}</b>
+        </div>
+      </div>
+  {% endif %}
+{% endfor %}

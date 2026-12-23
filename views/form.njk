@@ -1,0 +1,2 @@
+{% extends "base.njk" %}{% block content %}<div class="narrow"><h1>{{ title }}</h1>
+{% if fields %}<form method="post" class="panel stack"><input type="hidden" name="_csrf" value="{{ csrf }}">{% include "fields.njk" %}<button class="btn">{{ button|default("Зберегти") }}</button><a href="/login/" class="link">До входу</a></form>{% else %}<a href="/reset/">Посилання застаріло. Отримати нове →</a>{% endif %}</div>{% endblock %}

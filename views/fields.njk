@@ -1,0 +1,10 @@
+{% for f in fields %}
+<label {% if f.type=='checkbox' %}class="inline"{% endif %}>{{ f.label }}
+{% if f.type=='textarea' %}<textarea name="{{ f.name }}" rows="4" {% if f.required %}required{% endif %}>{{ f.value }}</textarea>
+{% elif f.type=='select' %}<select name="{{ f.name }}" {% if f.required %}required{% endif %}>{% for item in f.options %}<option value="{{ item[0] }}" {% if item[0] == f.value %}selected{% endif %}>{{ item[1] }}</option>{% endfor %}</select>
+{% elif f.type=='checkbox' %}<input type="checkbox" name="{{ f.name }}" {% if f.value %}checked{% endif %}>
+{% elif f.type=='file' %}<input type="file" name="image" accept="image/png,image/jpeg,image/webp">
+{% else %}<input type="{{ f.type }}" id="id_{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}" {% if f.type=='number' %}step="any"{% endif %} {% if f.type=='password' %}maxlength="128"{% endif %} {% if f.required %}required{% endif %}>
+{% endif %}
+</label>
+{% endfor %}

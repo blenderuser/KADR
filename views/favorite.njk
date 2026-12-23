@@ -1,0 +1,22 @@
+{% if user.id and user.role != "control" %}
+  <form action="/movies/{{ m.id }}/favorite/" method="post" class="favorite">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <button class="icon {% if m.liked or liked %}liked{% endif %}"
+            aria-pressed="{% if m.liked or liked %}true{% else %}false{% endif %}"
+            aria-label="Обране"
+            title="Обране">
+      <svg>
+        <use href="#heart" />
+      </svg>
+    </button>
+  </form>
+{% elif not user.id %}
+  <a class="icon"
+     href="/login/?next=/movies/{{ m.id }}/"
+     title="Увійти й додати до обраного"
+     aria-label="Обране">
+    <svg>
+      <use href="#heart" />
+    </svg>
+  </a>
+{% endif %}

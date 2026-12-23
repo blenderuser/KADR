@@ -1,0 +1,40 @@
+{% extends "base.njk" %}
+{% block content %}
+  {% if page == "bar" %}<h1>Кінобар</h1><p>Додайте напої та закуски під час оформлення квитків. Замовлення видають за номером у барі.</p><div class="cards">{% for p in products %}<div class="card"><img class="food" alt="" src="{{ p.cover }}"><h3>{{ p.name }}</h3><p>{{ p.price }} грн · {% if p.stock %}У наявності {{ p.stock }}{% else %}Розпродано{% endif %}</p></div>{% endfor %}</div>
+  <a class="btn" href="/schedule/">Вибрати сеанс</a>
+{% elif page == "offers" %}<h1>Акції</h1><p>До квитків застосовується найбільша доступна знижка. Бонусами можна оплатити до половини залишку.</p>
+  <div class="row g-3">{% for p in offers %}<div class="col-md-6"><div class="panel"><strong class="discount">−{{ p.percent }}%</strong><h2>{{ p.name }}</h2><p>{{ p.detail }} {% if p.code %}<b>{{ p.code }}</b>{% endif %}</p><small>{{ p.start|date('d.m.Y') }} – {{ p.end|date('d.m.Y') }}</small></div></div>{% endfor %}</div>
+{% elif page == "rules" %}<h1>Правила та запитання</h1>
+  <details class="panel" open>
+    <summary>Як придбати квиток?</summary>
+    <p>Увійдіть, виберіть сеанс і місця. Після підтвердження бронь діє до десяти хвилин. Продаж завершується на початку сеансу. Оплата навчальна, кошти не списуються.</p>
+  </details>
+  <details class="panel">
+    <summary>Як потрапити до залу?</summary>
+    <p>Покажіть QR-код контролеру за 30 хвилин до початку або пізніше, до кінця показу. Квиток одноразовий. Дотримуйтеся вікових обмежень, вимкніть звук телефону та не знімайте фільм.</p>
+  </details>
+  <details class="panel">
+    <summary>Як повернути квитки?</summary>
+    <p>Відкрийте замовлення в кабінеті. Повне повернення разом із кінобаром можливе раніше ніж за 30 хвилин до початку. Використані бонуси відновлюються, нараховані віднімаються. Якщо їх уже витрачено, баланс може стати від’ємним.</p>
+  </details>
+  <details class="panel">
+    <summary>Політика конфіденційності</summary>
+    <p>Для профілю й замовлень у локальній базі зберігаються контактні дані, операції, оцінки й відгуки. Працівники бачать дані відповідно до ролей. Відгуки та ім’я автора публічні. Для входу потрібні сесійні cookie. У деморежимі використовуйте вигадані дані. Для видалення профілю зверніться до адміністратора.</p>
+  </details>
+{% else %}<h1>Кінотеатр КАДР</h1><p>Кіно у Вінниці з українським озвученням. Обирайте формат показу, зручний ряд і закуски до фільму.</p><div class="row g-3">{% for h in halls %}<div class="col-md-4"><img src="{{ h.cover }}" class="food" alt="{{ h.name }}"><h3>{{ h.name }} · {{ h.formats }}</h3><p>{{ h.rows }} рядів × {{ h.cols }} місць {% if h.closed %}· Тимчасово закрито{% endif %}</p></div>{% endfor %}</div>
+  <div class="row g-4 top">
+    <div class="col-md-6" id="location">
+      <h2>Контакти</h2>
+      <p>
+        Вінниця, вул. Соборна, 51 · щодня 09:00–01:00
+        <br>
+        hello@kadr.example
+      </p>
+      <small>Навчальна локація та умовні контакти.</small>
+      <iframe loading="lazy"
+              title="Карта Вінниці"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=28.462%2C49.229%2C28.474%2C49.236&amp;layer=mapnik&amp;marker=49.2325%2C28.468"></iframe><a class="link"
+                                                                                                                                                                    href="https://www.openstreetmap.org/?mlat=49.2325&amp;mlon=28.468#map=17/49.2325/28.468">Відкрити карту ↗</a>
+    </div>
+    <div class="col-md-6"><form class="panel stack" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}"><h2>Написати нам</h2>{% include "fields.njk" %}<button class="btn">Надіслати</button></form></div></div>{% endif %}
+{% endblock %}

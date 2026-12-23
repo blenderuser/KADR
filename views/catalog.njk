@@ -1,0 +1,36 @@
+{% extends "base.njk" %}{% block title %}Афіша{% endblock %}
+{% block content %}<div class="split"><h1>Афіша</h1><a href="/schedule/"
+                                                       class="more">До розкладу <svg><use href="#arrow" /></svg></a></div>
+<form class="filters panel">
+  <label>
+    Назва<input name="q" type="search" value="{{ q.q }}" placeholder="Пошук">
+  </label>
+  <label>
+    Прокат<select name="status">
+    <option value="">Усі фільми</option>
+    <option value="now">Зараз у кіно</option>
+    <option value="soon">Незабаром</option>
+    </select>
+  </label>
+  <label>Жанр<select name="genre"><option value="">Усі жанри</option>{% for g in genres %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+  <label>
+    Дата<input type="date" name="date" value="{{ q.date }}">
+  </label>
+  <label>Вік<select name="age"><option value="">Будь-який</option>{% for a in ages %}<option value="{{ a }}">{{ a }}+</option>{% endfor %}</select></label>
+  <label>Формат<select name="fmt"><option value="">Усі</option>{% for f in formats %}<option>{{ f }}</option>{% endfor %}</select></label>
+  <label>
+    Стандарт до, грн<input type="number"
+                           min="1"
+                           name="price"
+                           value="{{ q.price }}"
+                           placeholder="Без межі">
+  </label>
+  <label>
+    Сортування<select name="sort">
+    <option value="">За замовчуванням</option>
+    <option value="rating">За рейтингом</option>
+    <option value="popular">За продажами</option>
+    <option value="price">Спочатку дешевші</option>
+  </select></label><button class="btn">Застосувати</button><a class="btn neutral" href="/movies/">Скинути</a>
+</form>
+<div class="cards">{% for m in items %}{% include "card.njk" %}{% else %}<p class="empty">Фільмів не знайдено.</p>{% endfor %}</div>{% endblock %}

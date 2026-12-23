@@ -1,0 +1,48 @@
+{% extends "base.njk" %}
+{% block title %}Керування · {{ title }}{% endblock %}
+{% block content %}
+<div class="split"><h1>Керування</h1><a class="btn neutral" href="/reports/">Звіти за період</a></div>
+<div class="admin-grid">
+ <aside class="panel">
+  {% for item in menu %}<a {% if key==item[0] %}class="current"{% endif %} href="/admin/{{ item[0] }}/">{{ item[1] }}</a>{% endfor %}
+  <a href="/desk/">Замовлення та квитки ↗</a>
+ </aside>
+ <div>
+  <div class="split"><h2>{{ title }}</h2>{% if canCreate %}<a class="btn small" href="/admin/{{ key }}/new/">+ Додати</a>{% endif %}</div>
+  <form class="actions admin-search"><input name="q" type="search" placeholder="Пошук у розділі" value="{{ term }}"><button class="btn small neutral">Знайти</button><a class="link" href="/admin/{{ key }}/">Скинути</a></form>
+  <div class="panel scroll">
+   <table><tr>{% for h in heads %}<td>{{ h }}</td>{% endfor %}<td></td></tr>
+   {% for r in records %}<tr>
+    {% for val in r.values %}<td>{{ val }}</td>{% endfor %}
+    <td>
+    <div class="admin-actions">
+     {% if not readOnly and (key!='shows' or r.open) %}<a class="link" href="/admin/{{ key }}/{{ r.id }}/">{% if key=='feedback' %}Відповісти{% else %}Змінити{% endif %}</a>{% endif %}
+     {% if key=='halls' %}<a href="/admin/seats/?hall={{ r.id }}">Місця</a>{% endif %}
+     {% if key=='users' %}<a href="/desk/?q={{ r.email|urlencode }}">Історія</a>{% endif %}
+     {% if key=='items' %}<a href="/order/{{ r.code }}/">Замовлення</a>{% endif %}
+     {% if key=='shows' and r.canCopy %}
+       {% if r.open %}<a href="/seats/{{ r.id }}/">Схема</a>{% endif %}
+       <details><summary>Копіювати</summary><form class="stack" method="post" action="/admin/shows/{{ r.id }}/">
+        <input type="hidden" name="_csrf" value="{{ csrf }}"><input type="date" name="date" required>
+        <label class="inline"><input type="checkbox" name="all">Увесь день</label>
+        <button name="action" value="copy" class="btn small">Копіювати</button>
+       </form></details>
+       {% if r.open %}<form method="post" action="/admin/shows/{{ r.id }}/" data-confirm="Скасувати сеанс і повернути всі замовлення?">
+        <input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="action" value="stop"><button class="plain">Скасувати</button></form>{% endif %}
+     {% endif %}
+     {% if key=='movies' or key=='tariffs' or key=='offers' or key=='reviews' %}
+      <form method="post" action="/admin/{{ key }}/{{ r.id }}/" data-confirm="Видалити запис?">
+       <input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="action" value="delete"><button class="plain">Видалити</button>
+      </form>
+     {% endif %}
+    </div></td></tr>{% else %}<tr><td colspan="7">Записів немає</td></tr>{% endfor %}
+   </table>
+  </div>
+  <div class="actions">
+   {% if page>1 %}<a class="btn neutral small" href="?page={{ page-1 }}&amp;q={{ term|urlencode }}&amp;hall={{ hall }}">Назад</a>{% endif %}
+   {{ page }} / {{ pages }}
+   {% if page<pages %}<a class="btn neutral small" href="?page={{ page+1 }}&amp;q={{ term|urlencode }}&amp;hall={{ hall }}">Далі</a>{% endif %}
+  </div>
+ </div>
+</div>
+{% endblock %}

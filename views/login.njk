@@ -1,0 +1,7 @@
+{% extends "base.njk" %}{% block title %}Вхід{% endblock %}{% block content %}
+<div class="narrow"><h1>Вхід у КАДР</h1><form method="post" class="panel stack" id="login"><input type="hidden" name="_csrf" value="{{ csrf }}">
+  {% include "fields.njk" %}<input type="hidden" name="next" value="{{ next }}"><button class="btn">Увійти</button>
+  <div class="split"><a href="/register/" class="link">Реєстрація</a><a href="/reset/">Забули пароль?</a></div>
+  </form>
+  {% if demo %}<details class="panel"><summary>Тестові профілі</summary><p class="sub">Виберіть роль, щоб заповнити форму входу.</p><div class="actions">
+    <button class="btn neutral small" data-login="user">Глядач</button><button class="btn neutral small" data-login="cash">Касир</button><button class="btn neutral small" data-login="check">Контролер</button><button class="btn neutral small" data-login="admin">Адміністратор</button></div></details>{% endif %}</div>{% endblock %}

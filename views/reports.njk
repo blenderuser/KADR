@@ -1,0 +1,21 @@
+{% extends "base.njk" %}{% block head %}<script defer src="/static/vendor/chart.js"></script>{% endblock %}{% block title %}Звіти{% endblock %}{% block content %}
+<div class="split">
+  <h1>Звіти</h1>
+  <a class="btn neutral" href="/admin/">Керування</a>
+</div>
+<div class="actions"><a class="link" href="?days=1">Сьогодні</a><a class="link" href="?days=7">Тиждень</a><a class="link" href="?days=30">30 днів</a></div>
+<form class="filters panel">
+  <label>
+    Від<input type="date" name="start" value="{{ first|date('Y-m-d') }}"></label><label>До<input type="date" name="end" value="{{ last|date('Y-m-d') }}"></label><button class="btn">Показати</button><button class="btn neutral" name="export" value="xlsx">Excel</button><button class="btn neutral" name="export" value="pdf">PDF</button>
+</form>
+<div class="stats">{% for name,n in stats %}<div class="panel"><small>{{ name }}</small><h2>{{ n }}</h2></div>{% endfor %}</div>
+<div class="panel">
+  <h2>Виторг за днями, грн</h2>
+  <div class="chart">
+    <canvas id="sales"></canvas>
+  </div>
+</div>
+<script id="numbers" type="application/json">{{ dates | dump | safe }}</script>
+<p class="sub">Період до 366 днів. Продажі й повернення враховано за датою операції, заповненість — за датою показу. Результат за фільмом враховує всі внесені витрати на прокат.</p>
+<div class="row g-3">{% for name,rows in groups %}<div class="{% if loop.index < 3 %}col-12{% else %}col-lg-4{% endif %}"><div class="panel scroll"><h2>{{ name }}</h2><table>{% for row in rows %}<tr>{% for val in row %}<td>{{ val }}</td>{% endfor %}</tr>{% endfor %}</table></div></div>{% endfor %}</div>
+<h2 class="top">Останні замовлення</h2>{% include "orders.njk" %}{% endblock %}
